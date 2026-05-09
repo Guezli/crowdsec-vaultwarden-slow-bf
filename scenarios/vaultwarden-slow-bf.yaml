@@ -1,0 +1,15 @@
+type: leaky
+name: Guezli/vaultwarden-slow-bf
+description: "Detect slow / distributed Vaultwarden bruteforces (hours-long leakspeed)"
+filter: "evt.Meta.log_type in ['vaultwarden_failed_auth', 'vaultwarden_failed_admin_auth', 'vaultwarden_failed_2fa_totp', 'vaultwarden_failed_2fa_email']"
+groupby: evt.Meta.source_ip
+capacity: 2
+leakspeed: 3600s
+blackhole: 4h
+labels:
+  service: vaultwarden
+  behavior: "generic:bruteforce"
+  classification:
+    - attack.T1110
+  label: "Vaultwarden slow-distributed Bruteforce"
+  remediation: true

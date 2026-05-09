@@ -1,0 +1,8 @@
+scenarios:
+  - Guezli/vaultwarden-slow-bf
+
+# Expected: 3 failed auths from same IP within ~3h → 1 overflow
+# (capacity 2, leakspeed 3600s → 3rd fail overflows)
+#
+# Run with:
+#   cscli hubtest run vault-slow-bf --clean

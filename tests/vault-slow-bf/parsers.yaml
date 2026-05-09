@@ -1,0 +1,5 @@
+parsers:
+  - crowdsecurity/syslog-logs
+  - crowdsecurity/dateparse-enrich
+  - crowdsecurity/geoip-enrich
+  - Dominic-Wagner/vaultwarden-logs
